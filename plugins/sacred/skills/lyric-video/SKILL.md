@@ -21,6 +21,17 @@ Each style is a folder in `styles/` with a `STYLE.md` (the look and why) and usu
 - Default to the song's original language and script unless the artist asks otherwise. Sanskrit, Kannada, Telugu, Tamil and Malayalam scripts are available from the catalogue; name the alternatives when discussing language.
 - Clips and artwork already in the workspace come from `find { in: "library" }`.
 
+## Lahari Pop (film songs)
+
+In the `lahari-pop` workspace, `open { song }` lists only songs whose lyrics are ready (engine draft or human-reviewed, with no health note). Create the project there with `save { project: { title, workflow: "music_led", workspace: "lahari-pop" } }`, then open songs from it. For each song it returns:
+
+- `srts`: the original script (`kan`, `tel` or `tam`) and `eng`, the same words in English letters, line for line with the same timings. Lahari wants both on screen: the native line with the English-letters line beneath it. `eng` is not a translation; never put a meaning line on screen.
+- `wordTimings`: one entry per line with each word's `start_s` and `end_s` (and its English-letters form). Land words on `start_s`; ends are where the consonants stop, not the held vowel.
+- `stills`: up to 30 frames from the song's own video, logos trimmed, with `shot` (closeup, medium, wide) and `t` (seconds into the video). Close-ups carry hooks, wides open sections. Lahari's rights cover these actors in this song only: never use stills from another song, and never redraw or restyle an actor's face so it stops looking like them. `stills.status` is `missing` when none are on file: use a template without actors.
+- The master audio and the film metadata (`album` is the film).
+
+Lahari's rules for every Pop video: lyrics never cover faces or the logo corner, text stays large enough to read on a phone, and a YouTube lyric video moves slower than a Short.
+
 ## Shorts from footage already in Sacred
 
 `open { song }` gives `structure.sections`; prefer a chorus for the chosen range, and check the model-written structure against the audio. Find the song's finished music video with `find` using `kinds: ["video_window"]`, `filters: { songId, finalVideo: true }`, and check its `metadata.songAligned` before using song times as video times. Read `styles/catalogue/STYLE.md`, then write a document: `format` 1080x1920, one `video` clip from that asset with `fit: "contain-blur"`, a `text` track with the song's subtitles handle and `style: "catalogue"`, and the master audio range with a 0.3 s fade in and 1.0 s fade out. `render` it with stage `shorts`, slot `short:<theme>` and label `<Song> Short (m:ss to m:ss)`; it waits for the file. `fetch` the output, look at a few frames, then `ask` for review of that asset. Footage is fetched and recorded as an input automatically.
