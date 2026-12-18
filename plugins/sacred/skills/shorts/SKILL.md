@@ -58,4 +58,5 @@ Skip analytics, library browsing and `describe` unless asked; this path needs no
 - Meanings are model-written. Keep them short and literal; never invent a meaning for a line that has none.
 - Greetings go in the song's script, with the English beneath (`ಶುಭ ದೀಪಾವಳಿ` / Happy Diwali; `शुभ दीपावली` for Devanagari).
 - Never add zooms, punch-ins or camera moves to finished footage; it has its own.
+- Lahari Pop stills: bad still? Hide it; better frame? Upload it to the project, then `save { projectId, song: "<songId>", stills: { add: [{ assetId, t }], remove: ["<file>"] } }`.
 - Do not restyle a template inside a job. If a look should change, say so to the human; templates change in the library, not per Short.
