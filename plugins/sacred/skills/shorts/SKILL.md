@@ -52,6 +52,8 @@ Skip analytics, library browsing and `describe` unless asked; this path needs no
 7. **Render:** `save` the `.tar.gz` with `kind: "composition_bundle"`, then `render { composition: { bundle: { uploadId } }, template: { name, version: 1 }, idempotencyKey }`. Several Shorts are one `batch` of render items; `wait` on the returned IDs. A 30 second Short takes three to four minutes to render, so start the render before talking it through.
 8. **Review:** `fetch` each output, look at a few frames, then `ask` once for all of them.
 
+To render Shorts for many songs at once, each into its own song project and on a bigger machine, use `render { run }` in a `batch`: read the `cloud-render` skill.
+
 ## Rules
 
 - Never put lyrics over a deity's face; move the crop (`--focus-x`) or pick another section.

@@ -47,3 +47,5 @@ Lahari's rules for every Pop video: lyrics never cover faces or the logo corner,
 Use HyperFrames to render only when the frames are designed motion. Anything FFmpeg can do (burn subtitles, loop a clip under audio, trim, join, scale, overlay) goes to `render`; it is tens to hundreds of times faster.
 
 For a batch, get one song approved first, then build the rest with the same settings, snapshot one frame per video to catch bad lines or clips, and render.
+
+Full-length videos built by your own script (Python, Node or HyperFrames) render in the cloud, not on the laptop: read the `cloud-render` skill. Finals always render there with `final: true`, then go to review.
