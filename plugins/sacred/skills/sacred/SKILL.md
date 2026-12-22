@@ -15,7 +15,7 @@ Sacred holds projects, assets, lineage, reviews and spend. In Claude Code use `m
 | `open` | Read a project, song, asset or job. A new personal project is `save { project: { title } }`; a project in a label workspace such as Lahari is `pack start_project_from` (see below). |
 | `fetch` | Download files for inspection. |
 | `save` | Register a file or URL as an asset with lineage. |
-| `render` | Render a document, FFmpeg spec or HyperFrames composition, or run a song folder's own build command in the cloud (`run`; see the `cloud-render` skill). |
+| `render` | Render a document, FFmpeg spec, HyperFrames composition, or a folder's own build (`run`, `cloud-render` skill). |
 | `make` | Generate or transform with a catalog model. |
 | `batch` | Quote and submit up to 50 make/render items. |
 | `ask` | Request human review or comment. |
@@ -31,7 +31,7 @@ Use `describe` for unfamiliar inputs.
 - **Library:** `find in:"library"` returns pages; follow `nextCursor` (or filter by tag, such as `taste:style`) before saying what the library holds.
 - **Shorts and festival pieces:** read the `shorts` skill; its fast path makes a festival montage in about ten calls.
 
-Render template bundles with `composition: { bundle: { uploadId }, assets?, output? }` and `template: { name, version }`; describe `render` for an example. To render a song folder in the cloud with its own build command (Python, Node or HyperFrames), at a size you pick, for one song or 50 at once, read the `cloud-render` skill.
+Render template bundles with `composition: { bundle: { uploadId }, assets?, output? }` and `template: { name, version }`; describe `render` for an example. Song folders with their own build: the `cloud-render` skill.
 
 `find { in: "library", filters: { tags: ["taste"] } }` lists the taste library; use each entry's note and provenance to make work like it, and curate with `save { projectId, source: { assetId }, library: { label, tags, note } }`, tagging every entry `taste` plus one of `taste:template`, `taste:style`, `taste:technique`, `taste:reference`, `taste:winner`, and `template:<name>` when it demonstrates a template.
 
