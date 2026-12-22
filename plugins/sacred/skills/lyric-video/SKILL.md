@@ -48,4 +48,4 @@ Use HyperFrames to render only when the frames are designed motion. Anything FFm
 
 For a batch, get one song approved first, then build the rest with the same settings, snapshot one frame per video to catch bad lines or clips, and render.
 
-Full-length videos built by your own script (Python, Node or HyperFrames) render in the cloud, not on the laptop: read the `cloud-render` skill. Finals always render there with `final: true`, then go to review.
+Full-length videos built by your own script (Python, Node or HyperFrames) render in the cloud, not on the laptop: read the `cloud-render` skill. Finals always render there with `final: true`, then go to review. Before any final, `open { song }` must show `proofread` set (lyrics are proofread end to end; until then lines can change and shift). Then fetch the SRTs and word timings again, because copies taken earlier may be stale.

@@ -63,6 +63,7 @@ render {
   `.wav`, `.png` or `.jpg`. It becomes the project asset. If it is missing when the command ends, the run fails and
   the log says so.
 - `final: true` (videos only) marks it as the song's final main video; the previous final loses the mark.
+- Lahari Pop: render a final only when `open { song }` shows `proofread`, from SRTs and word timings fetched after that date.
 - `timeoutMin` (default 60, up to 100) stops a stuck command.
 - The machine has Python 3.11 with opencv, numpy, pillow, scipy, scikit-image and fonttools; Node 22; HyperFrames
   (`hyperframes render ...` is on the path); Chromium; FFmpeg; Noto Sans and Serif in Kannada, Telugu, Tamil,

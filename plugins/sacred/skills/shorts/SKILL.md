@@ -62,3 +62,5 @@ To render Shorts for many songs at once, each into its own song project and on a
 - Never add zooms, punch-ins or camera moves to finished footage; it has its own.
 - Lahari Pop stills: bad still? Hide it; better frame? Upload it to the project, then `save { projectId, song: "<songId>", stills: { add: [{ assetId, t }], remove: ["<file>"] } }`.
 - Do not restyle a template inside a job. If a look should change, say so to the human; templates change in the library, not per Short.
+
+Lahari Pop finals (Shorts included) wait for `proofread` on `open { song }`; fetch the SRTs again after it is set.
